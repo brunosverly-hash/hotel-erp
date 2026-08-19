@@ -1,0 +1,74 @@
+<div class="dash">
+  <header class="dash__header">
+    <div>
+      <p class="eyebrow">Visão geral</p>
+      <h1>Como a empresa está hoje</h1>
+    </div>
+  </header>
+
+  <section class="dash__kpis">
+    <mat-card class="kpi">
+      <span class="kpi__label">Taxa de ocupação (mês atual)</span>
+      <span class="kpi__value">{{ currentOccupancy() }}%</span>
+      <mat-icon class="kpi__icon" aria-hidden="true">hotel</mat-icon>
+    </mat-card>
+
+    <mat-card class="kpi">
+      <span class="kpi__label">Receita mensal</span>
+      <span class="kpi__value">R$ {{ totalRevenue() | number: '1.0-0' }}</span>
+      <mat-icon class="kpi__icon" aria-hidden="true">trending_up</mat-icon>
+    </mat-card>
+
+    <mat-card class="kpi">
+      <span class="kpi__label">Custo mensal</span>
+      <span class="kpi__value">R$ {{ totalCost() | number: '1.0-0' }}</span>
+      <mat-icon class="kpi__icon" aria-hidden="true">receipt_long</mat-icon>
+    </mat-card>
+
+    <mat-card class="kpi" [class.kpi--negative]="net() < 0">
+      <span class="kpi__label">Resultado líquido</span>
+      <span class="kpi__value">R$ {{ net() | number: '1.0-0' }}</span>
+      <mat-icon class="kpi__icon" aria-hidden="true">account_balance</mat-icon>
+    </mat-card>
+  </section>
+
+  <section class="dash__occupancy">
+    <h2>Ocupação nos últimos meses</h2>
+    <div class="ledger">
+      @for (point of occupancy(); track point.month) {
+        <div class="ledger__row">
+          <span class="ledger__month">{{ point.month }}</span>
+          <div class="ledger__bar-track">
+            <div class="ledger__bar" [style.width.%]="point.occupancyRate"></div>
+          </div>
+          <span class="ledger__value">{{ point.occupancyRate }}%</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="dash__sectors">
+    <h2>Resumo por setor</h2>
+    <div class="sector-table">
+      <div class="sector-table__head">
+        <span>Setor</span>
+        <span>Receita</span>
+        <span>Custo</span>
+        <span></span>
+      </div>
+      @for (sector of sectors(); track sector.slug) {
+        <a class="sector-table__row" [routerLink]="['/erp/setores', sector.slug]">
+          <span class="sector-table__name">
+            <mat-icon aria-hidden="true">{{ sector.icon }}</mat-icon>
+            {{ sector.name }}
+          </span>
+          <span class="sector-table__revenue">
+            {{ sectorRevenue(sector.slug) ? 'R$ ' + (sectorRevenue(sector.slug) | number: '1.0-0') : '—' }}
+          </span>
+          <span class="sector-table__cost">R$ {{ sectorCost(sector.slug) | number: '1.0-0' }}</span>
+          <mat-icon class="sector-table__go" aria-hidden="true">chevron_right</mat-icon>
+        </a>
+      }
+    </div>
+  </section>
+</div>

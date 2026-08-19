@@ -1,0 +1,59 @@
+.erp {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--erp-bg);
+  font-family: var(--font-body);
+}
+
+.erp__toolbar {
+  background: var(--erp-ink) !important;
+  color: var(--erp-bg) !important;
+  flex: none;
+}
+
+.erp__toolbar-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  margin-left: 8px;
+}
+
+.erp__spacer {
+  flex: 1;
+}
+
+.erp__back {
+  color: var(--erp-bg) !important;
+  border-color: rgba(246, 241, 231, 0.35) !important;
+}
+
+.erp__container {
+  flex: 1;
+  background: var(--erp-bg);
+}
+
+.erp__sidenav {
+  width: 260px;
+  background: var(--erp-surface) !important;
+  border-right: 1px solid var(--erp-line);
+}
+
+.erp__nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--erp-muted);
+  padding: 20px 16px 6px;
+}
+
+.erp__content-inner {
+  padding: 32px 32px 64px;
+  max-width: 1180px;
+}
+
+::ng-deep .erp .is-active {
+  background: rgba(192, 138, 62, 0.12);
+  border-right: 3px solid var(--erp-accent);
+}

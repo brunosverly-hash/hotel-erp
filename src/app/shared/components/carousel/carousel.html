@@ -1,0 +1,43 @@
+<div class="carousel" role="region" [attr.aria-label]="ariaLabel">
+  <div class="carousel__track" #track>
+    @for (item of items; track $index) {
+      <div class="carousel__slide">
+        <ng-container
+          [ngTemplateOutlet]="slideTemplate ?? null"
+          [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+        />
+      </div>
+    }
+  </div>
+
+  <button
+    class="carousel__nav carousel__nav--prev"
+    type="button"
+    (click)="prev()"
+    [disabled]="activeIndex() === 0"
+    aria-label="Anterior"
+  >
+    <span class="material-icons" aria-hidden="true">chevron_left</span>
+  </button>
+  <button
+    class="carousel__nav carousel__nav--next"
+    type="button"
+    (click)="next()"
+    [disabled]="activeIndex() === items.length - 1"
+    aria-label="Próximo"
+  >
+    <span class="material-icons" aria-hidden="true">chevron_right</span>
+  </button>
+
+  <div class="carousel__dots">
+    @for (item of items; track $index) {
+      <button
+        class="carousel__dot"
+        type="button"
+        [class.is-active]="activeIndex() === $index"
+        (click)="goTo($index)"
+        [attr.aria-label]="'Ir para item ' + ($index + 1)"
+      ></button>
+    }
+  </div>
+</div>

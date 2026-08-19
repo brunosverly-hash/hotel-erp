@@ -1,0 +1,52 @@
+@if (sector(); as sector) {
+  <div class="sector">
+    <header class="sector__header">
+      <a routerLink="/erp/dashboard" class="sector__back">
+        <mat-icon aria-hidden="true">arrow_back</mat-icon>
+        Painel geral
+      </a>
+      <div class="sector__title">
+        <mat-icon aria-hidden="true">{{ sector.icon }}</mat-icon>
+        <h1>{{ sector.name }}</h1>
+      </div>
+      <p class="sector__summary">{{ sector.summary }}</p>
+    </header>
+
+    <div class="sector__totals">
+      <div class="total total--revenue">
+        <span>Receita do setor</span>
+        <strong>R$ {{ totalRevenue() | number: '1.0-0' }}</strong>
+      </div>
+      <div class="total total--cost">
+        <span>Custo do setor</span>
+        <strong>R$ {{ totalCost() | number: '1.0-0' }}</strong>
+      </div>
+      <div class="total" [class.total--negative]="net() < 0">
+        <span>Resultado</span>
+        <strong>R$ {{ net() | number: '1.0-0' }}</strong>
+      </div>
+    </div>
+
+    <div class="sector__table">
+      <div class="sector__row sector__row--head">
+        <span>Item</span>
+        <span>Custo mensal</span>
+        <span>Receita mensal</span>
+      </div>
+      @for (entry of sector.entries; track entry.label) {
+        <div class="sector__row">
+          <span>
+            {{ entry.label }}
+            @if (entry.note) {
+              <span class="sector__note">{{ entry.note }}</span>
+            }
+          </span>
+          <span class="sector__cost">{{ entry.monthlyCost ? 'R$ ' + (entry.monthlyCost | number: '1.0-0') : '—' }}</span>
+          <span class="sector__revenue">{{ entry.monthlyRevenue ? 'R$ ' + (entry.monthlyRevenue | number: '1.0-0') : '—' }}</span>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <p>Setor não encontrado.</p>
+}

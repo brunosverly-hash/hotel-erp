@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="hero__media">
+    <img src="https://picsum.photos/seed/vireo-hero/1800/1100" alt="" />
+    <div class="hero__scrim"></div>
+  </div>
+
+  <div class="container hero__content">
+    <p class="eyebrow hero__eyebrow">Coleção Vireo — 2026</p>
+    <h1 class="hero__title">Lugares que ainda não viraram roteiro de todo mundo.</h1>
+    <p class="hero__lede">
+      Três estâncias e um roteiro guiado, escolhidos por serem difíceis de esquecer e fáceis de reservar.
+      Cada um com sua própria página, seu próprio cardápio e seu próprio jeito de receber.
+    </p>
+    <a href="#destinos" class="hero__cta">
+      Ver os 3 destinos
+      <span class="material-icons" aria-hidden="true">arrow_downward</span>
+    </a>
+  </div>
+</section>
+
+<section class="destinos" id="destinos">
+  <div class="container">
+    <div class="destinos__heading">
+      <p class="eyebrow">Destinos em destaque</p>
+      <h2>Escolha por onde começar</h2>
+    </div>
+
+    <app-carousel [items]="places()" ariaLabel="Destinos em destaque">
+      <ng-template #slide let-place>
+        <article class="place-card">
+          <div class="place-card__image">
+            <img [src]="place.heroImage" [alt]="place.name" loading="lazy" />
+            <span class="place-card__kind">{{ kindLabel(place.kind) }}</span>
+          </div>
+          <div class="place-card__body">
+            <h3>{{ place.name }}</h3>
+            <p class="place-card__tagline">{{ place.tagline }}</p>
+
+            <div class="place-card__stamps">
+              @for (amenity of place.amenities.slice(0, 2); track amenity) {
+                <app-stamp-badge [label]="amenity" icon="verified" />
+              }
+            </div>
+
+            <div class="place-card__footer">
+              <span class="place-card__price">
+                <strong>R$ {{ place.pricePerNight | number: '1.0-0' }}</strong> / noite
+              </span>
+              <a class="place-card__link" [routerLink]="['/lugares', place.slug]">
+                Conhecer
+                <span class="material-icons" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </ng-template>
+    </app-carousel>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="container sobre__inner">
+    <div class="sobre__signature">
+      <span class="material-icons" aria-hidden="true">explore</span>
+    </div>
+    <div>
+      <p class="eyebrow">Sobre a Vireo</p>
+      <h2>Cada estância é escolhida, não replicada.</h2>
+      <p class="sobre__text">
+        Trabalhamos com um número pequeno de propriedades parceiras e roteiros próprios. Isso significa menos
+        opções na vitrine — e mais atenção em cada uma delas, do cardápio do restaurante ao agendamento das
+        equipes por trás de cada estadia.
+      </p>
+    </div>
+  </div>
+</section>

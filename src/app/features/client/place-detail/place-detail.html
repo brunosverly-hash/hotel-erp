@@ -1,0 +1,148 @@
+@if (place(); as place) {
+  <section class="pd-hero">
+    <img [src]="place.heroImage" [alt]="place.name" />
+    <div class="pd-hero__scrim"></div>
+    <div class="container pd-hero__content">
+      <a routerLink="/" class="pd-hero__back">
+        <span class="material-icons" aria-hidden="true">arrow_back</span>
+        Todos os destinos
+      </a>
+      <p class="eyebrow pd-hero__eyebrow">{{ place.location }}</p>
+      <h1>{{ place.name }}</h1>
+      <p class="pd-hero__tagline">{{ place.tagline }}</p>
+    </div>
+  </section>
+
+  <div class="container pd-layout">
+    <div class="pd-main">
+      <section class="pd-section">
+        <h2>Sobre este lugar</h2>
+        <p>{{ place.description }}</p>
+
+        <div class="pd-facts">
+          <div class="pd-fact">
+            <span class="material-icons" aria-hidden="true">place</span>
+            <div>
+              <p class="pd-fact__label">Endereço</p>
+              <p class="pd-fact__value">{{ place.address }}</p>
+            </div>
+          </div>
+          <div class="pd-fact">
+            <span class="material-icons" aria-hidden="true">payments</span>
+            <div>
+              <p class="pd-fact__label">Diária</p>
+              <p class="pd-fact__value">R$ {{ place.pricePerNight | number: '1.0-0' }}</p>
+            </div>
+          </div>
+          <div class="pd-fact">
+            <span class="material-icons" aria-hidden="true">restaurant</span>
+            <div>
+              <p class="pd-fact__label">Restaurante próprio</p>
+              <p class="pd-fact__value">{{ place.hasRestaurant ? 'Sim' : 'Não' }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pd-section">
+        <h2>Comodidades</h2>
+        <ul class="pd-chips">
+          @for (item of place.amenities; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </section>
+
+      @if (place.hasRestaurant) {
+        <section class="pd-section">
+          <h2>Cardápio em destaque</h2>
+          <ul class="pd-menu">
+            @for (item of place.menuHighlights; track item) {
+              <li>
+                <span class="material-icons" aria-hidden="true">restaurant_menu</span>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="pd-section">
+        <h2>Perguntas frequentes</h2>
+        <mat-accordion class="pd-faq">
+          @for (item of place.faq; track item.question) {
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>{{ item.question }}</mat-panel-title>
+              </mat-expansion-panel-header>
+              <p>{{ item.answer }}</p>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      </section>
+    </div>
+
+    <aside class="pd-booking">
+      <div class="pd-booking__card">
+        <p class="eyebrow">Reservar</p>
+        <p class="pd-booking__price">
+          <strong>R$ {{ place.pricePerNight | number: '1.0-0' }}</strong> / noite
+        </p>
+
+        <div class="pd-booking__fields">
+          <mat-form-field appearance="outline">
+            <mat-label>Entrada</mat-label>
+            <input matInput [matDatepicker]="pickerIn" [formControl]="checkIn" [matDatepickerFilter]="dateFilter" />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerIn"></mat-datepicker-toggle>
+            <mat-datepicker #pickerIn></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Saída</mat-label>
+            <input matInput [matDatepicker]="pickerOut" [formControl]="checkOut" [matDatepickerFilter]="dateFilter" />
+            <mat-datepicker-toggle matIconSuffix [for]="pickerOut"></mat-datepicker-toggle>
+            <mat-datepicker #pickerOut></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Hóspedes</mat-label>
+            <input matInput type="number" min="1" [formControl]="guests" />
+          </mat-form-field>
+        </div>
+
+        @if (quote(); as quote) {
+          <div class="pd-booking__quote">
+            <div class="pd-booking__quote-row">
+              <span>R$ {{ place.pricePerNight | number: '1.0-0' }} x {{ quote.nights }} noites</span>
+              <span>R$ {{ quote.subtotal | number: '1.0-0' }}</span>
+            </div>
+            <div class="pd-booking__quote-row">
+              <span>Taxa de serviço</span>
+              <span>R$ {{ quote.serviceFee | number: '1.0-0' }}</span>
+            </div>
+            <div class="pd-booking__quote-row pd-booking__quote-row--total">
+              <span>Total</span>
+              <span>R$ {{ quote.total | number: '1.0-0' }}</span>
+            </div>
+          </div>
+        }
+
+        <button mat-flat-button class="pd-booking__submit" (click)="reserve()">Reservar agora</button>
+
+        @if (result(); as result) {
+          <p class="pd-booking__result" [class.is-error]="!result.ok">
+            <span class="material-icons" aria-hidden="true">{{ result.ok ? 'check_circle' : 'error' }}</span>
+            {{ result.message }}
+          </p>
+        }
+
+        <p class="pd-booking__hint">Datas já reservadas aparecem bloqueadas no calendário.</p>
+      </div>
+    </aside>
+  </div>
+} @else {
+  <div class="container pd-not-found">
+    <h1>Esse destino não foi encontrado.</h1>
+    <a routerLink="/">Voltar para a página inicial</a>
+  </div>
+}

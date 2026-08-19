@@ -1,0 +1,142 @@
+// ---------------------------------------------------------------------------
+// Vireo Estâncias — design tokens
+// A boutique hotel & travel collective. The client-facing surface reads like
+// a well-kept travel journal (serif display, warm paper tones, passport-stamp
+// badges for amenities); the ERP surface reads like the ledger behind the
+// desk (mono figures, hairline rules, calmer palette).
+// ---------------------------------------------------------------------------
+@use '@angular/material' as mat;
+
+:root {
+  // -- brand palette --------------------------------------------------------
+  --color-forest: #1f3d2b;
+  --color-forest-light: #2f5940;
+  --color-ivory: #f6f1e7;
+  --color-ivory-deep: #efe7d6;
+  --color-ochre: #c08a3e;
+  --color-clay: #8c5a3c;
+  --color-ink: #24261f;
+  --color-mist: #e4e9e2;
+
+  // -- erp palette ------------------------------------------------------------
+  --erp-bg: #f4f5f1;
+  --erp-surface: #ffffff;
+  --erp-line: #d8dcd3;
+  --erp-accent: var(--color-ochre);
+  --erp-positive: #2e6b4f;
+  --erp-negative: #b5432f;
+  --erp-ink: #20241f;
+  --erp-muted: #6b7268;
+
+  // -- type -------------------------------------------------------------------
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Work Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  // -- layout -------------------------------------------------------------------
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+  --shadow-card: 0 12px 30px -16px rgba(31, 61, 43, 0.35);
+  --shadow-card-soft: 0 6px 18px -12px rgba(36, 38, 31, 0.25);
+  --content-max: 1180px;
+}
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$green-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: (
+        plain-family: 'Work Sans',
+        brand-family: 'Fraunces',
+      ),
+      density: 0,
+    )
+  );
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-ivory);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-clay);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+// Visible keyboard focus everywhere, including inside Material controls.
+:focus-visible {
+  outline: 2px solid var(--color-ochre);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Responsive helpers shared across feature styles.
+@mixin below($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}

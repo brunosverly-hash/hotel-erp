@@ -1,0 +1,30 @@
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  border: 1px dashed var(--color-clay);
+  color: var(--color-clay);
+  background: rgba(140, 90, 60, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+
+  &__ring {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    transform: rotate(-8deg);
+  }
+
+  &__icon {
+    font-size: 15px;
+  }
+}

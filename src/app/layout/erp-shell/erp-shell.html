@@ -1,0 +1,54 @@
+<div class="erp">
+  <mat-toolbar class="erp__toolbar">
+    <button mat-icon-button (click)="toggleSidenav()" aria-label="Alternar menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="erp__toolbar-title">Painel administrativo — Vireo Estâncias</span>
+    <span class="erp__spacer"></span>
+    <a mat-stroked-button routerLink="/" class="erp__back">
+      <mat-icon>storefront</mat-icon>
+      Ver como cliente
+    </a>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="erp__container">
+    <mat-sidenav
+      class="erp__sidenav"
+      [mode]="isHandset() ? 'over' : 'side'"
+      [opened]="sidenavOpened()"
+      (closedStart)="sidenavOpened.set(false)"
+    >
+      <mat-nav-list>
+        <a
+          mat-list-item
+          routerLink="/erp/dashboard"
+          routerLinkActive="is-active"
+          (click)="closeIfHandset()"
+        >
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Painel geral</span>
+        </a>
+
+        <div class="erp__nav-label">Setores</div>
+
+        @for (sector of sectors(); track sector.slug) {
+          <a
+            mat-list-item
+            [routerLink]="['/erp/setores', sector.slug]"
+            routerLinkActive="is-active"
+            (click)="closeIfHandset()"
+          >
+            <mat-icon matListItemIcon>{{ sector.icon }}</mat-icon>
+            <span matListItemTitle>{{ sector.name }}</span>
+          </a>
+        }
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="erp__content">
+      <div class="erp__content-inner">
+        <router-outlet />
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

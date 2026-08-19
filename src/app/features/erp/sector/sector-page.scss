@@ -1,0 +1,131 @@
+@use 'mixins' as *;
+
+.sector__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--erp-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  margin-bottom: 16px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.sector__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  mat-icon {
+    color: var(--erp-accent);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    color: var(--erp-ink);
+  }
+}
+
+.sector__summary {
+  color: var(--erp-muted);
+  max-width: 62ch;
+}
+
+.sector__totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0;
+
+  @include below($bp-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.total {
+  border: 1px solid var(--erp-line);
+  border-radius: var(--radius-m);
+  padding: 16px 18px;
+  background: var(--erp-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  span {
+    font-size: 0.78rem;
+    color: var(--erp-muted);
+  }
+
+  strong {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+  }
+
+  &--revenue strong {
+    color: var(--erp-positive);
+  }
+
+  &--cost strong {
+    color: var(--erp-negative);
+  }
+
+  &--negative strong {
+    color: var(--erp-negative);
+  }
+}
+
+.sector__table {
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-line);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.sector__row {
+  display: grid;
+  grid-template-columns: 1fr 160px 160px;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--erp-line);
+  align-items: center;
+
+  @include below($bp-mobile) {
+    grid-template-columns: 1fr 100px 100px;
+    font-size: 0.82rem;
+    padding: 12px 14px;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &--head {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--erp-muted);
+    background: var(--erp-bg);
+  }
+}
+
+.sector__note {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--erp-muted);
+}
+
+.sector__cost,
+.sector__revenue {
+  font-family: var(--font-mono);
+}
+
+.sector__revenue {
+  color: var(--erp-positive);
+}

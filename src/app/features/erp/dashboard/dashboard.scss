@@ -1,0 +1,177 @@
+@use 'mixins' as *;
+
+.dash {
+  font-family: var(--font-body);
+}
+
+.dash__header {
+  margin-bottom: 28px;
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    color: var(--erp-ink);
+  }
+}
+
+.dash__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+
+  @include below($bp-desktop) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include below($bp-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpi {
+  position: relative;
+  padding: 20px !important;
+  border: 1px solid var(--erp-line);
+  border-radius: var(--radius-m) !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+
+  &__label {
+    font-size: 0.78rem;
+    color: var(--erp-muted);
+  }
+
+  &__value {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--erp-ink);
+  }
+
+  &__icon {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    color: var(--erp-line);
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  &--negative &__value {
+    color: var(--erp-negative);
+  }
+}
+
+.dash__occupancy,
+.dash__sectors {
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-line);
+  border-radius: var(--radius-m);
+  padding: 24px;
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--erp-line);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.ledger__bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--erp-bg);
+  overflow: hidden;
+}
+
+.ledger__bar {
+  height: 100%;
+  background: var(--erp-accent);
+  border-radius: 999px;
+}
+
+.ledger__value {
+  text-align: right;
+  color: var(--erp-muted);
+}
+
+.sector-table__head,
+.sector-table__row {
+  display: grid;
+  grid-template-columns: 1fr 140px 140px 24px;
+  gap: 12px;
+  align-items: center;
+
+  @include below($bp-mobile) {
+    grid-template-columns: 1fr 90px 90px 20px;
+    font-size: 0.85rem;
+  }
+}
+
+.sector-table__head {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--erp-muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--erp-line);
+}
+
+.sector-table__row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--erp-line);
+  text-decoration: none;
+  color: var(--erp-ink);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    color: var(--erp-accent);
+  }
+}
+
+.sector-table__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  mat-icon {
+    color: var(--erp-accent);
+  }
+}
+
+.sector-table__revenue {
+  font-family: var(--font-mono);
+  color: var(--erp-positive);
+}
+
+.sector-table__cost {
+  font-family: var(--font-mono);
+}
+
+.sector-table__go {
+  justify-self: end;
+  color: var(--erp-muted);
+}
